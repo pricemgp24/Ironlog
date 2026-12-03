@@ -1,0 +1,22 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync('index.html','utf8'),script=html.match(/<script>([\s\S]*)<\/script>/)[1];
+class Store{constructor(seed={}){this.m=new Map(Object.entries(seed))}get length(){return this.m.size}key(i){return [...this.m.keys()][i]??null}getItem(k){return this.m.has(k)?this.m.get(k):null}setItem(k,v){this.m.set(k,String(v))}removeItem(k){this.m.delete(k)}}
+const el=()=>({value:'',textContent:'',innerHTML:'',style:{},classList:{toggle(){}},click(){},select(){}});
+const ctx={console,localStorage:new Store(),navigator:{clipboard:{writeText:async()=>{}}},document:{addEventListener(){},createElement:el},URL:{createObjectURL(){return'blob:x'},revokeObjectURL(){}},Blob:class{},FileReader:class{},setTimeout,clearTimeout};
+ctx.window=ctx;
+['macroPreset','macroCalories','macroProtein','macroCarbs','macroFat','macroActualCalories','proteinLeft','carbsLeft','fatLeft','caloriesLeft','macroProgress','weeks','phase','progress','days','main','volumeChart','backupText','message','copyBtn','downloadBtn','fileBtn','fileInput','restoreBtn'].forEach(k=>ctx[k]=el());
+vm.createContext(ctx);vm.runInContext(script,ctx);
+const T=ctx.__ironlogTest,ex=T.EX.mon[0];
+ctx.localStorage.setItem('ihcut:log:1:mon:idp:1',JSON.stringify({weight:'70',reps:'10',done:true}));
+ctx.localStorage.setItem('ihcut:log:1:mon:idp:2',JSON.stringify({weight:'70',reps:'9'}));
+ctx.localStorage.setItem('ih10k:log:12:mon:idp:1',JSON.stringify({weight:'65',reps:'8'}));
+ctx.localStorage.setItem('sa1:w6:mon:limp:s0',JSON.stringify({w:'60',r:'15'}));
+let last=T.last(ex,2,'mon');assert.equal(last.p,'ihcut');assert.equal(last.sets[0].weight,'70');assert.equal(last.sets[1].reps,'9');
+ctx.localStorage.removeItem('ihcut:log:1:mon:idp:1');ctx.localStorage.removeItem('ihcut:log:1:mon:idp:2');
+last=T.last(ex,1,'mon');assert.equal(last.p,'ih10k');assert.equal(last.sets[0].weight,'65');
+ctx.localStorage.removeItem('ih10k:log:12:mon:idp:1');last=T.last(ex,1,'mon');assert.equal(last.p,'sa1');assert.equal(last.sets[0].weight,'60');
+assert(T.relevant('ihcut:run:1:mon'));assert(T.relevant('ihfuture:log:1'));assert(T.relevant('c50:w1:mon:lp:s0'));assert(!T.relevant('other:data'));
+ctx.localStorage.setItem('ihcut:run:1:mon',JSON.stringify({time:'20:00'}));ctx.localStorage.setItem('other:data','secret');
+const backup=T.makeBackup();assert(backup.entries['ihcut:run:1:mon']);assert(!backup.entries['other:data']);assert.equal(backup.schemaVersion,4);
+const fresh=new Store();ctx.localStorage=fresh;assert(T.applyBackup(JSON.stringify(backup)));assert.equal(fresh.getItem('ihcut:run:1:mon'),JSON.stringify({time:'20:00'}));assert.equal(fresh.getItem('other:data'),null);
+console.log('IronLog tests passed: current/legacy LAST lookup, aliases, backup allowlist, and restore roundtrip.');
