@@ -9,11 +9,12 @@ const W=[null,['BASELINE','Leave 2–3 RIR. Establish repeatable loads; test onl
 const EX={
  mon:[
   ['idp','Low-incline DB press · 15–20°',3,'6–10','Chest',[],150],
-  ['lcf','Low-to-high cable fly',3,'10–15','Chest',[],75],
-  ['csr','Chest-supported row',3,'8–12','Back',[],120],
+  ['cpm','Chest press machine',3,'8–12','Chest',[],120],
+  ['lcf','Low-to-high cable fly',2,'10–15','Chest',[],75],
   ['clr','Cable lateral raise',3,'12–20','Shoulders',[],75],
-  ['oht','Overhead cable triceps extension · pain-free',4,'10–15','Triceps',[],90],
-  ['idc','Incline DB curl',3,'8–12','Biceps',[],90]
+  ['dblr','DB lateral raise',3,'12–20','Shoulders',[],75],
+  ['oht','Overhead cable triceps extension · pain-free',3,'10–15','Triceps',[],90],
+  ['rpd','Rope pressdown',3,'10–15','Triceps',[],90]
  ],
  tue:[
   ['sqt','Belt squat or hack squat · choose one consistently',4,'8–12','Quads',[],150],
@@ -25,11 +26,12 @@ const EX={
  ],
  wed:[
   ['pd','Neutral-grip pulldown',3,'8–12','Back',[],120],
+  ['csr','Chest-supported row',3,'8–12','Back',[],120],
   ['sacr','Supported single-arm cable row',3,'8–12','Back',[],120],
-  ['cpm','Chest press machine',3,'8–12','Chest',[],120],
   ['rpec','Reverse pec deck',3,'12–20','Shoulders',[],75],
-  ['pcc','Preacher curl · choose equipment consistently',3,'8–12','Biceps',[],90],
-  ['rpd','Rope pressdown',3,'10–15','Triceps',[],90]
+  ['reardb','Supported rear-delt DB raise',3,'12–20','Shoulders',[],75],
+  ['idc','Incline DB curl',3,'8–12','Biceps',[],90],
+  ['pcc','Preacher curl · choose equipment consistently',3,'8–12','Biceps',[],90]
  ],
  thu:[
   ['rddl','DB Romanian deadlift · pain-free',3,'8–12','Hamstrings',[],150],
@@ -42,15 +44,15 @@ const EX={
  ],
  fri:[
   ['flatdb','Flat neutral-grip DB press',3,'8–12','Chest',[],120],
+  ['pec','Pec deck · pain-free range',2,'10–15','Chest',[],90],
   ['pd2','Close-grip pulldown',3,'8–12','Back',['cnpd'],120],
-  ['dblr','DB lateral raise',3,'12–20','Shoulders',[],75],
-  ['reardb','Supported rear-delt DB raise',2,'12–20','Shoulders',[],75],
+  ['widerow','Wide-grip chest-supported machine row',2,'10–15','Back',[],120],
   ['hmc','Hammer curl',4,'10–15','Biceps',[],90],
-  ['cpd','Straight-bar cable pushdown',3,'10–15','Triceps',[],90],
+  ['cpd','Straight-bar cable pushdown',4,'10–15','Triceps',[],90],
   ['plank','Weighted plank · log seconds as reps',2,'20–40','Core',[],75]
  ],sat:[],sun:[]
 };
-const META={mon:['UPPER A · CHEST & ARMS','Intervals · incline/lengthened emphasis'],tue:['FRONT LEGS','Quads, adductors, standing calves · no run'],wed:['UPPER B · BACK & ARMS','Easy run · supported rows and machine press'],thu:['BACK LEGS','Hamstrings, glutes, seated calves · no run'],fri:['UPPER C · CHEST, BACK & ARMS','Threshold · flat press, close-grip pull, arms'],sat:['EASY ENDURANCE','Aerobic base · no lifting'],sun:['FULL REST','Sleep, eat, recover']};
+const META={mon:['CHEST · TRICEPS · SIDE DELTS','Intervals · upper chest, chest press, lateral delts'],tue:['FRONT LEGS','Quads, adductors, standing calves · no run'],wed:['BACK · BICEPS · REAR DELTS','Easy run · supported rows, rear delts and curls'],thu:['BACK LEGS','Hamstrings, glutes, seated calves · no run'],fri:['CHEST · BACK · ARMS','Threshold · flat press, close-grip pull, arms'],sat:['EASY ENDURANCE','Aerobic base · no lifting'],sun:['FULL REST','Sleep, eat, recover']};
 const RUN={1:{mon:'6 × 1 min controlled fast / 90 sec easy',wed:'25–30 min easy + 4 × 15 sec strides',fri:'2 × 6 min comfortably hard / 3 min easy',sat:'35–45 min easy'},2:{mon:'6 × 90 sec fast / 90 sec easy',wed:'30 min easy + 4 strides',fri:'2 × 8 min threshold / 3 min easy',sat:'40–50 min easy'},3:{mon:'5 × 2 min at current 2-mile effort / 2 min easy',wed:'30–35 min easy + 4 strides',fri:'3 × 7 min threshold / 2 min easy',sat:'45–55 min easy'},4:{mon:'4 × 1 min controlled / 2 min easy',wed:'25 min easy',fri:'12 min steady',sat:'35–40 min easy'},5:{mon:'6 × 2 min at current 2-mile effort / 2 min easy',wed:'30–35 min easy + 5 strides',fri:'2 × 10 min threshold / 3 min easy',sat:'50–60 min easy'},6:{mon:'4 × 3 min controlled hard / 2 min easy',wed:'35 min easy + 5 strides',fri:'3 × 8 min threshold / 2 min easy',sat:'55–65 min easy'},7:{mon:'6 × 2 min controlled / 2 min easy',wed:'30–35 min easy + 4 strides',fri:'20 min continuous threshold',sat:'50–60 min easy'},8:{mon:'4 × 1 min crisp / 2 min easy',wed:'25 min easy + 4 strides',fri:'Optional 2-mile test; controlled start, negative split',sat:'30–40 min recovery easy'}};
 const MACROS={base:['BASELINE / EASY',220,250,70],hard:['QUALITY RUN',220,300,65],rest:['REST',220,200,75]};let week=1,day='mon';const key=(...x)=>[P,...x].join(':');function read(k,f=null){try{let v=localStorage.getItem(k);return v===null?f:JSON.parse(v)}catch{return f}}function save(k,v){localStorage.setItem(k,JSON.stringify(v))}function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function nsets(ex,w=week){return[4,8].includes(w)?Math.max(1,Math.ceil(ex[2]*.6)):ex[2]}function wdate(w){return W[w][0]}
 function mt(){return MACROS[['mon','fri'].includes(day)?'hard':day==='sun'?'rest':'base']}function renderMacros(){let t=mt(),v=read(key('macros',week,day),{}),p=+(v.protein||0),c=+(v.carbs||0),f=+(v.fat||0),tc=t[1]*4+t[2]*4+t[3]*9,a=v.calories===''||v.calories==null?p*4+c*4+f*9:+v.calories;macroPreset.textContent=`${t[0]} · ${t[1]}P / ${t[2]}C / ${t[3]}F`;macroCalories.textContent=tc.toLocaleString();macroProtein.value=v.protein??'';macroCarbs.value=v.carbs??'';macroFat.value=v.fat??'';macroActualCalories.value=v.calories??'';proteinLeft.textContent=`${Math.max(0,t[1]-p)}g left`;carbsLeft.textContent=`${Math.max(0,t[2]-c)}g left`;fatLeft.textContent=`${Math.max(0,t[3]-f)}g left`;caloriesLeft.textContent=`${Math.max(0,tc-a)} left`;macroProgress.style.width=Math.min(100,a/tc*100)+'%'}

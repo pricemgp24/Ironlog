@@ -23,6 +23,9 @@ ctx.localStorage.setItem('ihbb:log:2:mon:idp:1',JSON.stringify({weight:'85',reps
 last=T.last(ex,2,'mon');assert.equal(last.p,'ihbb');assert.equal(last.d,'mon');assert.equal(last.sets[0].weight,'80');
 assert.equal(T.dvol(1,'mon').total,800);assert.equal(T.dvol(2,'mon').total,850);assert(T.volumeComparison(2,'mon').includes('+50 lb'));
 assert.equal(T.EX.tue.some(e=>e[4]==='Hamstrings'),false);assert.equal(T.EX.thu.some(e=>e[4]==='Quads'),false);
+assert.deepEqual([...new Set(T.EX.mon.map(e=>e[4]))].sort(),['Chest','Shoulders','Triceps']);
+assert.deepEqual([...new Set(T.EX.wed.map(e=>e[4]))].sort(),['Back','Biceps','Shoulders']);
+assert.deepEqual([...new Set(T.EX.fri.map(e=>e[4]))].sort(),['Back','Biceps','Chest','Core','Triceps']);
 const backup=T.makeBackup();assert(backup.entries['ihcut:run:1:mon']);assert(backup.entries['ihbb:log:1:mon:idp:1']);assert(!backup.entries['other:data']);assert.equal(backup.schemaVersion,5);
 const fresh=new Store();ctx.localStorage=fresh;assert(T.applyBackup(JSON.stringify(backup)));assert.equal(fresh.getItem('ihcut:run:1:mon'),JSON.stringify({time:'20:00'}));assert.equal(fresh.getItem('other:data'),null);
 console.log('IronLog tests passed: current/legacy LAST lookup, aliases, backup allowlist, and restore roundtrip.');
