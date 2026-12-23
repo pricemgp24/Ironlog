@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b0e"><title>IronLog · 8-Week Bodybuilding Hybrid</title><style>
 :root{color-scheme:dark;--bg:#090b0e;--card:#151a20;--field:#1d242c;--line:#303945;--text:#eef1f5;--muted:#9ba5b2;--gold:#e0b94e;--green:#4bc878;--blue:#6faced;--red:#ee6a5a;--mono:ui-monospace,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui;padding:0 10px 72px}.wrap{max-width:680px;margin:auto}.label{font:700 9px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--gold)}header{padding:20px 2px 13px;border-bottom:2px solid #70591e}h1{font:900 40px/.92 Impact;margin:7px 0}h1 span{color:var(--gold)}.sub{font:11px/1.55 var(--mono);color:var(--muted)}.stats,.macrogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.stat{border:1px solid #70591e;background:#181409;border-radius:6px;padding:7px;text-align:center}.stat b{display:block;color:var(--gold);font:22px Impact}.stat small{font:8px var(--mono);color:var(--muted)}.card,.box,.backup,.phase{border:1px solid var(--line);background:var(--card);border-radius:9px;margin-bottom:9px}.macro{padding:12px;margin-top:10px}.macrohead,.dayhead,.phase,.session{display:flex;justify-content:space-between;gap:10px;align-items:center}.macro h2,.backup h2{font:24px Impact;color:var(--gold);margin:2px 0}.macro p,.backup p{font:10px/1.5 var(--mono);color:var(--muted);margin:3px 0}.cal{text-align:right}.cal b{font:25px Impact;color:var(--gold);display:block}.cal small,.macrogrid label,.macrogrid span{font:8px var(--mono);color:var(--muted)}.macrogrid{margin-top:8px}.macrogrid input{width:100%;margin:4px 0;padding:8px 3px;border:1px solid var(--line);border-radius:5px;background:var(--field);color:var(--text);text-align:center;font-weight:700}.macrobar,.progress{height:5px;background:var(--line);border-radius:4px;overflow:hidden}.macrobar i,.progress i{display:block;height:100%;background:var(--gold)}.weeks,.days{display:flex;gap:5px;overflow:auto;scrollbar-width:none}.weeks{padding:10px 0}.wb{min-width:64px;padding:7px 4px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--muted);font:700 10px var(--mono)}.wb small{display:block;font-size:8px}.wb.on{border-color:var(--gold);color:var(--gold)}.wb.dl{border-style:dashed}.wb.done,.db.done{color:var(--green)}.phase{padding:10px 12px}.phase b{font:22px Impact;color:var(--gold)}.phase span{font:10px/1.4 var(--mono);color:var(--muted);text-align:right}.progress{margin-bottom:10px}.days{position:sticky;top:0;z-index:3;background:#090b0ef2;border-bottom:1px solid var(--line)}.db{flex:1;min-width:54px;padding:12px 5px;border:0;border-bottom:2px solid transparent;background:none;color:#687381;font:700 10px var(--mono)}.db.on{color:var(--gold);border-color:var(--gold)}main{padding-top:11px}.dayhead{padding:11px 12px}.dayhead h2{font:25px/1 Impact;color:var(--gold);margin:3px 0}.dayhead p{font:10px var(--mono);color:var(--muted);margin:0}.done,.action{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:16px;padding:8px 10px;font:700 10px var(--mono)}.done.on{background:#174727;border-color:var(--green);color:white}.sec{display:flex;align-items:center;gap:7px;margin:14px 1px 7px;font:700 9px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--muted)}.sec:after{content:'';height:1px;background:var(--line);flex:1}.box{padding:10px 12px;font-size:12px;line-height:1.5}.blue{border-color:#315b86}.green{border-color:#24633a}.gold{border-color:#70591e}.box ul{list-style:none;padding:0;margin:4px 0}.box li{padding:4px 0 4px 13px;border-bottom:1px solid var(--line);position:relative}.box li:before{content:'›';position:absolute;left:0;color:var(--gold)}.session b{font:23px Impact;color:var(--gold)}.ex{overflow:hidden}.exhead{display:flex;justify-content:space-between;gap:10px;padding:10px 11px;border-bottom:1px solid var(--line)}.exhead h3{font-size:15px;margin:2px 0}.cue,.last,.guide{font-size:10px;color:var(--muted);margin-top:4px}.last b{color:var(--gold)}.guide{color:var(--green);font-weight:700}.rx{flex:none;align-self:flex-start;border:1px solid #70591e;background:#181409;color:var(--gold);border-radius:5px;padding:6px 8px;text-align:center;font:700 11px var(--mono)}.log{padding:8px 10px 10px}.row,.rh{display:grid;grid-template-columns:25px 1fr 1fr 1fr 34px;gap:5px;align-items:center}.rh{text-align:center;color:#687381;font:700 8px var(--mono)}.row{margin-top:5px}.sn{text-align:center;color:var(--muted);font:700 10px var(--mono)}.in{width:100%;min-width:0;border:1px solid var(--line);border-radius:5px;background:var(--field);color:var(--text);padding:8px 2px;text-align:center;font-weight:700}.pv{text-align:center;color:var(--gold);font:10px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pv.empty{color:#687381}.ck{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--muted)}.ck.on{background:#174727;border-color:var(--green);color:white}.runlog{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.runlog label{font:9px var(--mono);color:var(--muted)}.runlog input,.runlog textarea{width:100%;margin-top:4px;padding:9px;border:1px solid var(--line);border-radius:5px;background:var(--field);color:var(--text)}.runlog textarea{grid-column:1/-1;min-height:65px}.chart{padding:10px 12px}.bars{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;height:105px;align-items:end}.bar{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;height:100%;font:8px var(--mono);color:var(--muted)}.bar i{display:block;min-height:2px;background:var(--gold);border-radius:3px 3px 0 0;margin:3px 0}.bar.on{color:var(--gold)}.rule{display:grid;grid-template-columns:80px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.rule b{font:700 9px var(--mono);color:var(--gold)}.backup{padding:13px 12px;margin-top:17px}.actions{display:flex;gap:7px;flex-wrap:wrap}.action{flex:1 1 135px;border-radius:6px;padding:11px;color:var(--text);background:var(--field)}.action.warn{color:var(--red)}#backupText{width:100%;min-height:110px;margin-top:8px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--text);padding:8px;font:10px var(--mono)}#message{min-height:18px;margin-top:7px;font:10px var(--mono);color:var(--green)}@media(max-width:430px){.stats,.macrogrid{grid-template-columns:1fr 1fr}.phase,.exhead{display:block}.phase span{display:block;text-align:left}.rx{display:inline-block;margin-top:7px}.row,.rh{grid-template-columns:22px 1fr 1fr 56px 30px}.runlog{grid-template-columns:1fr}}
-</style></head><body><div class="wrap"><header><div class="label">8 weeks · bodybuilding + 2-mile · local only</div><h1>IRON <span>BODYBUILDING</span></h1><p class="sub">Full-physique hypertrophy · repeat each day's lifts weekly.<br>0530–0545 start · run done by 0700 goal / 0710 latest · no supersets.</p><div class="stats"><div class="stat"><b>5</b><small>Lift days</small></div><div class="stat"><b>4</b><small>Run days</small></div><div class="stat"><b>35–45</b><small>Lift minutes · run days</small></div><div class="stat"><b>8</b><small>Weeks</small></div></div></header>
+</style></head><body><div class="wrap"><header><div class="label">8 weeks · bodybuilding + 2-mile · local only</div><h1>IRON <span>BODYBUILDING</span></h1><p class="sub">Full-physique hypertrophy · repeat each day's lifts weekly.<br>0530–0545 start · run done by 0700 goal / 0710 latest · straight sets. If morning time is tight, finish remaining lift sets later.</p><div class="stats"><div class="stat"><b>5</b><small>Lift days</small></div><div class="stat"><b>4</b><small>Run days</small></div><div class="stat"><b>45–55</b><small>Full upper lift min</small></div><div class="stat"><b>8</b><small>Weeks</small></div></div></header>
 <section class="macro card"><div class="macrohead"><div><div class="label">Provisional nutrition target</div><h2>MACRO TRACKER</h2><p id="macroPreset"></p></div><div class="cal"><b id="macroCalories">0</b><small>KCAL TARGET</small></div></div><div class="macrogrid"><label>PROTEIN<input id="macroProtein" type="number" inputmode="numeric"><span id="proteinLeft">—</span></label><label>CARBS<input id="macroCarbs" type="number" inputmode="numeric"><span id="carbsLeft">—</span></label><label>FAT<input id="macroFat" type="number" inputmode="numeric"><span id="fatLeft">—</span></label><label>CALORIES<input id="macroActualCalories" type="number" inputmode="numeric" placeholder="auto"><span id="caloriesLeft">—</span></label></div><div class="macrobar"><i id="macroProgress"></i></div><p>Use only while loss rate and training remain tolerable. Planned cut endpoint: Dec 23. Reassess maintenance then; do not extend the deficit automatically.</p></section>
 <nav class="weeks" id="weeks"></nav><div class="phase" id="phase"></div><div class="progress"><i id="progress"></i></div><nav class="days" id="days"></nav><main id="main"></main><section class="chart card"><div class="label">Completed weekly volume · this block</div><div class="bars" id="volumeChart"></div></section>
 <section class="backup"><h2>Backup & restore</h2><p>Everything stays in this browser. Version 5 preserves ihbb, ihcut, ih10k, sa1, c50, hy1, and future ih-prefixed IronLog entries. Restore merges matching entries without deleting current data. <a href="legacy.html" style="color:var(--gold)">Open previous hybrid plan and logs</a>.</p><div class="actions"><button class="action" id="downloadBtn">DOWNLOAD JSON</button><button class="action" id="copyBtn">COPY JSON</button><button class="action" id="fileBtn">RESTORE FILE</button></div><input id="fileInput" type="file" accept=".json,application/json" hidden><textarea id="backupText" placeholder="Exported JSON appears here. You can also paste a backup."></textarea><div class="actions"><button class="action warn" id="restoreBtn">RESTORE PASTED JSON</button></div><div id="message" role="status"></div></section></div><script>
@@ -8,13 +8,14 @@
 const W=[null,['BASELINE','Leave 2–3 RIR. Establish repeatable loads; test only if pain-free.'],['BUILD','Add reps before load. Keep easy running truly easy.'],['BUILD','Full volume; controlled intervals and threshold.'],['DELOAD','Cut lifting sets 35–40%; shorten quality running.'],['BUILD','Resume week 3 loads with clean reps.'],['BUILD','Highest productive volume; no junk sets.'],['CONSOLIDATE','Hold volume; progress reps or small load jumps.'],['TAPER · TEST','Cut lifting 45%; optional pain-free 2-mile test.']];
 const EX={
  mon:[
-  ['idp','Low-incline DB press · 15–20°',3,'6–10','Chest',[],150],
+  ['ism20','Incline Smith machine press · 20° bench',3,'6–10','Chest',[],150],
   ['cpm','Chest press machine',3,'8–12','Chest',[],120],
   ['lcf','Low-to-high cable fly',2,'10–15','Chest',[],75],
   ['clr','Cable lateral raise',3,'12–20','Shoulders',[],75],
   ['dblr','DB lateral raise',3,'12–20','Shoulders',[],75],
   ['oht','Overhead cable triceps extension · pain-free',3,'10–15','Triceps',[],90],
-  ['rpd','Rope pressdown',3,'10–15','Triceps',[],90]
+  ['rpd','Rope pressdown',3,'10–15','Triceps',[],90],
+  ['crossbodyext','Cross-body single-arm cable extension',2,'12–20','Triceps',[],75]
  ],
  tue:[
   ['sqt','Belt squat or hack squat · choose one consistently',4,'8–12','Quads',[],150],
@@ -25,13 +26,14 @@ const EX={
   ['cablecrunch','Cable crunch',3,'10–15','Core',[],75]
  ],
  wed:[
-  ['pd','Neutral-grip pulldown',3,'8–12','Back',[],120],
+  ['mpd','Neutral-grip machine pulldown',3,'8–12','Back',[],120],
   ['csr','Chest-supported row',3,'8–12','Back',[],120],
   ['sacr','Supported single-arm cable row',3,'8–12','Back',[],120],
   ['rpec','Reverse pec deck',3,'12–20','Shoulders',[],75],
   ['reardb','Supported rear-delt DB raise',3,'12–20','Shoulders',[],75],
   ['idc','Incline DB curl',3,'8–12','Biceps',[],90],
-  ['pcc','Preacher curl · choose equipment consistently',3,'8–12','Biceps',[],90]
+  ['pcc','Preacher curl · choose equipment consistently',3,'8–12','Biceps',[],90],
+  ['ezcurl','EZ-bar curl',2,'10–15','Biceps',['ezc'],90]
  ],
  thu:[
   ['rddl','DB Romanian deadlift · pain-free',3,'8–12','Hamstrings',[],150],
@@ -45,10 +47,12 @@ const EX={
  fri:[
   ['flatdb','Flat neutral-grip DB press',3,'8–12','Chest',[],120],
   ['pec','Pec deck · pain-free range',2,'10–15','Chest',[],90],
-  ['pd2','Close-grip pulldown',3,'8–12','Back',['cnpd'],120],
+  ['mpdclose','Close-grip machine pulldown',3,'8–12','Back',[],120],
   ['widerow','Wide-grip chest-supported machine row',2,'10–15','Back',[],120],
-  ['hmc','Hammer curl',4,'10–15','Biceps',[],90],
-  ['cpd','Straight-bar cable pushdown',4,'10–15','Triceps',[],90],
+  ['hmc','Hammer curl',3,'10–15','Biceps',[],90],
+  ['cablecurl','Standing cable curl · supinated grip',3,'10–15','Biceps',[],75],
+  ['cpd','Straight-bar cable pushdown',3,'10–15','Triceps',[],90],
+  ['lyingcableext','Lying cable triceps extension · pain-free',3,'10–15','Triceps',[],90],
   ['plank','Weighted plank · log seconds as reps',2,'20–40','Core',[],75]
  ],sat:[],sun:[]
 };
@@ -91,8 +95,11 @@ function runCard(){let v=read(key('run',week,day),{});return`<div class="sec">Ru
 function dvol(w,d){
  let total=0,sets=0;
  if(w<1)return{total,sets};
- for(const ex of EX[d]||[])for(let s=1;s<=nsets(ex,w);s++){
-  const v=cur(w,d,ex[0],s);
+ const prefix=key('log',w,d)+':';
+ for(let i=0;i<localStorage.length;i++){
+  const k=localStorage.key(i);
+  if(!k||!k.startsWith(prefix))continue;
+  const v=read(k,{});
   if(+v.reps>0){total+=(+v.weight||0)*(+v.reps||0);sets++}
  }
  return{total,sets};
